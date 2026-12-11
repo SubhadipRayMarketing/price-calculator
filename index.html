@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price calculator &amp; invoice</title>
+<meta name="claude:search" content="A price calculator and invoice generator for local-business digital marketing services such as Google Business Profile setup, websites, listings and monthly plans. Pick a monthly plan, a starter combo and individual activities, add custom services, fill in client details and download a PDF invoice. Clean indigo and white layout with a live total bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, trustworthy sales tool used on a phone during shop visits
+   IDEA: a printed rate card that totals itself, ending in a bill book page
+   PICTURE: the live total bar and the invoice summary table
+   COLOUR and TYPE: indigo #3730a3 lead, navy ink, yellow accent; Outfit headings, Inter body
+   LAYOUT: one calm column of cards, sticky total bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0d1020);--card:light-dark(#ffffff,#161a2e);--ink:light-dark(#0f172a,#e8eaf6);--mut:light-dark(#5b6478,#9aa3bd);--line:light-dark(#e3e6f0,#2a3050);--ind:light-dark(#3730a3,#8b85ff);--ind2:light-dark(#eef0ff,#1f2347);--y:#facc15;--ok:light-dark(#047857,#34d399)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(135deg,#0f172a,#3730a3);color:#fff;padding:32px 0 56px}
+.top h1{font-size:clamp(28px,5vw,40px);text-wrap:balance}
+.top p{margin:8px 0 0;color:#dbe0ff;max-width:60ch}
+.top a{color:var(--y)}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Price calculator &amp; invoice</h1>
+  <p>Choose a monthly plan, a starter combo and any activities. The total updates as you tick, and you can download a PDF invoice at the end. <a href="https://subhadipray.wordpress.com/website-builder/pricing/">View pricing page</a></p>
+</div></header>
+
+<style>
+main{margin-top:-32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-bottom:16px;box-shadow:0 6px 24px rgba(15,23,42,.06)}
+.card h2{font-size:22px;margin-bottom:4px}
+.card>.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.opt{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:block}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){border-color:var(--ind);background:var(--ind2)}
+.opt:has(input:focus-visible){outline:3px solid var(--y);outline-offset:2px}
+.opt b{display:block;font-family:Outfit,sans-serif;font-size:18px}
+.opt .pr{font-weight:700;color:var(--ind);white-space:nowrap}
+.opt s{color:var(--mut);font-size:13px;margin-left:4px}
+.opt small{display:block;color:var(--mut);font-size:13px;margin-top:4px;line-height:1.4}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg label{border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--ind);background:var(--ind);color:#fff}
+.offer{margin:10px 0 0;font-size:13px;color:var(--ok);font-weight:600}
+</style>
+<main class="wrap">
+<section class="card">
+  <h2>Monthly plan</h2>
+  <p class="sub">Recurring services, billed every month. The monthly report is always free.</p>
+  <div class="opts" id="plans"></div>
+  <div class="seg" id="billing">
+    <label><input type="radio" name="bill" value="m" checked>Pay monthly</label>
+    <label><input type="radio" name="bill" value="6">6-month commitment</label>
+    <label><input type="radio" name="bill" value="12">12 months upfront</label>
+  </div>
+  <p class="offer" id="offerNote"></p>
+</section>
+
+<section class="card">
+  <h2>Starter combo</h2>
+  <p class="sub">One-time bundles at about 20% off. Items inside a combo are marked “Included” below.</p>
+  <div class="opts" id="combos"></div>
+</section>
+
+<style>
+.cat{margin-top:18px}.cat:first-of-type{margin-top:4px}
+.cat h3{font-size:15px;text-transform:none;color:var(--ind);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.row>label{display:flex;align-items:center;gap:12px;flex:1 1 260px;cursor:pointer;min-height:44px}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--ind);flex:none}
+.row .nm small{display:block;color:var(--mut);font-size:13px}
+.row .amt{font-weight:700;white-space:nowrap;margin-left:auto}
+.row.inc .amt{color:var(--ok);font-size:14px}
+.row.inc{opacity:.85}
+.mini{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.mini input{width:86px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.mini input[type=number]{width:72px}
+</style>
+<section class="card">
+  <h2>Activities</h2>
+  <p class="sub">Tick each service you will deliver. Per-page items take a quantity.</p>
+  <div id="items"></div>
+</section>
+
+<style>
+.xrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 130px 44px;gap:8px;margin-bottom:8px}
+.xrow input,.xrow select,.f input,.f textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.xrow button{border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--ind2);color:var(--ind);border:2px dashed var(--ind)}
+.btn.main{background:var(--ind);color:#fff;font-size:17px;padding:14px 26px}
+.btn:focus-visible,.xrow button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(max-width:600px){.xrow{grid-template-columns:minmax(0,1fr) 96px;}.xrow select{grid-column:1}.xrow button{grid-column:2}}
+</style>
+<section class="card">
+  <h2>Extra services</h2>
+  <p class="sub">Anything not in the list. Add a name, a price and whether it is one-time or monthly.</p>
+  <div id="extras"></div>
+  <button class="btn ghost" type="button" id="addX">＋ Add more</button>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.f label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.f.full{grid-column:1/-1}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 12px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;color:var(--ink);font-weight:500;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--ind)}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card">
+  <h2>Invoice details</h2>
+  <p class="sub">Your own details are remembered on this device.</p>
+  <div class="grid">
+    <div class="f"><label for="myName">My name</label><input id="myName" data-keep value="Subhadip Ray"></div>
+    <div class="f"><label for="myBiz">My business name</label><input id="myBiz" data-keep value="Subhadip Ray Digital Marketing"></div>
+    <div class="f"><label for="myPhone">My phone</label><input id="myPhone" data-keep value="+91 9800242541"></div>
+    <div class="f"><label for="myEmail">My email</label><input id="myEmail" data-keep value="subhadipraymarketing@proton.me"></div>
+    <div class="f full"><label for="myWeb">My website</label><input id="myWeb" data-keep value="subhadipray.wordpress.com"></div>
+    <div class="f"><label for="clName">Client name</label><input id="clName" placeholder="e.g. Ramesh Gupta"></div>
+    <div class="f"><label for="clBiz">Client’s business name</label><input id="clBiz" placeholder="e.g. Gupta Sweets"></div>
+    <div class="f full"><label for="clWeb">Client’s business website</label><input id="clWeb" placeholder="e.g. guptasweets.in"></div>
+    <div class="f"><label for="invNo">Invoice number</label><input id="invNo" placeholder="e.g. SR-2026-014"></div>
+    <div class="f"><label for="invDate">Date</label><input id="invDate" type="date"></div>
+    <div class="f full"><label>Business access required</label>
+      <div class="checks" id="access"></div>
+      <input id="accOther" placeholder="Other access (optional)" style="margin-top:8px">
+    </div>
+    <div class="f"><label for="disc">Discount (%)</label><input id="disc" type="number" min="0" max="100" step="0.5" placeholder="0"></div>
+    <div class="f full"><label for="pay">Payment details (UPI ID / bank)</label><textarea id="pay" data-keep rows="2" placeholder="UPI: yourname@upi"></textarea></div>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.neg{color:var(--ok)}
+.tot{margin-top:14px;display:grid;gap:6px;max-width:420px;margin-left:auto}
+.tot div{display:flex;justify-content:space-between;gap:12px}
+.tot span:last-child{font-weight:700;white-space:nowrap}
+.tot .big{font-size:20px;font-family:Outfit,sans-serif;border-top:2px solid var(--ink);padding-top:8px;margin-top:4px}
+.tot .big span:last-child{color:var(--ind)}
+.empty{color:var(--mut);text-align:center;padding:18px 0}
+#msg{margin:12px 0 0;font-size:14px;min-height:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td.n{text-align:start}}
+</style>
+<section class="card" id="summary">
+  <h2>Summary</h2>
+  <p class="sub" id="sumSub">Selected activities and prices.</p><p class="sub" style="margin-top:-10px">All prices in INR (₹).</p>
+  <table class="stack"><thead><tr><th>#</th><th>Activity</th><th>Type</th><th class="n">Qty</th><th class="n">Amount</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="tot" id="tot"></div>
+  <div style="margin-top:18px;text-align:right">
+    <button class="btn main" type="button" id="gen">⬇ Generate invoice (PDF)</button>
+    <p id="msg"></p>
+  </div>
+</section>
+</main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0f172a;color:#fff;padding:12px 16px;z-index:5;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0}
+.bar b{font-family:Outfit,sans-serif;font-size:22px;color:var(--y);white-space:nowrap}
+.bar small{display:block;color:#c7cdf0;font-size:12px}
+.bar a{color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+</style>
+<div class="bar"><div class="wrap">
+  <div><small>Payable today</small><b id="barToday">₹0</b></div>
+  <div><small>Monthly</small><b id="barMonth" style="font-size:18px">₹0</b></div>
+  <a href="#summary">Summary ↓</a>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+{
+const CATS=[['gbp','Google Business Profile'],['web','Website'],['dom','Domain, email, listings & ads'],['mon','Monthly services']];
+const ITEMS=[
+{id:1,c:'gbp',n:'GBP creation & verification support',p:500},
+{id:2,c:'gbp',n:'GBP optimisation',d:'Categories, description, services, hours, attributes',p:500},
+{id:3,c:'gbp',n:'Photo upload',d:'Up to 20 photos',p:200},
+{id:4,c:'gbp',n:'Products / services catalogue on GBP',p:500},
+{id:5,c:'gbp',n:'Review QR-code standee',d:'Charged at MRP: enter the amount',p:0,mrp:1},
+{id:6,c:'gbp',n:'Existing profile audit & fixes',p:799},
+{id:7,c:'web',n:'One-page website',p:1000},
+{id:8,c:'web',n:'Multi-page website',d:'Home, About, Contact, T&C + 4 pages',p:2000},
+{id:9,c:'web',n:'Extra page',p:200,q:1},
+{id:10,c:'web',n:'WhatsApp, call & enquiry form setup',p:400},
+{id:11,c:'web',n:'Basic on-page SEO',p:500},
+{id:12,c:'web',n:'Content writing',d:'Per page',p:200,q:1},
+{id:13,c:'web',n:'Hinglish / Hindi content',d:'Per page',p:250,q:1},
+{id:14,c:'web',n:'Stock photo sourcing & compression',p:200},
+{id:15,c:'web',n:'Simple logo design',p:500},
+{id:16,c:'dom',n:'Own domain connection',d:'+ domain cost at actual',p:500,x:'Domain cost'},
+{id:17,c:'dom',n:'Business email setup',d:'+ provider cost at actual',p:500,x:'Provider cost'},
+{id:18,c:'dom',n:'Local directory listings (20)',p:1000},
+{id:24,c:'dom',n:'Google Ads setup',d:'One-time',p:2000},
+{id:19,c:'mon',n:'GBP posts & photos',p:400,m:1},
+{id:20,c:'mon',n:'Review replies & review growth',p:500,m:1},
+{id:21,c:'mon',n:'Website updates',p:100,m:1},
+{id:22,c:'mon',n:'Monthly report',p:0,m:1},
+{id:23,c:'mon',n:'Facebook & Instagram management',p:1500,m:1},
+{id:25,c:'mon',n:'Google Ads management',d:'Ad spend paid separately',p:2000,m:1}];
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const PLANS=[{id:'none',n:'No monthly plan',p:0,inc:[],d:'One-time work only'},
+{id:'basic',n:'Basic Care',p:799,inc:[19,20,21,22],d:'GBP posts, review replies, website updates, monthly report'},
+{id:'growth',n:'Growth',p:1999,inc:[19,20,21,22,23],d:'Basic Care + Facebook & Instagram'},
+{id:'pro',n:'Pro Leads',p:3499,inc:[19,20,21,22,23,25],d:'Growth + Google Ads management'}];
+const COMBOS=[{id:'none',n:'No combo',p:0,inc:{},d:'Pick activities one by one'},
+{id:'starter',n:'GBP Starter',p:999,inc:{1:1,2:1,3:1},d:'GBP creation, optimisation and photos'},
+{id:'online',n:'Business Online',p:2499,inc:{1:1,2:1,3:1,7:1,10:1,11:1},d:'GBP Starter + one-page website + WhatsApp/call setup + SEO'},
+{id:'complete',n:'Complete Website',p:3999,inc:{1:1,2:1,3:1,8:1,10:1,11:1,12:4},d:'GBP Starter + multi-page website + WhatsApp/call + SEO + content for 4 pages'}];
+const ACCESS=['GBP owner / manager access','Website / WordPress login','Domain login','Hosting login','Facebook page access','Instagram access','Google Ads account','Business email','Logo & photos shared'];
+const $=s=>document.querySelector(s),R=n=>'₹'+Math.round(n).toLocaleString('en-IN'),RS=n=>'INR '+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sumOf=inc=>Object.entries(inc).reduce((s,[k,q])=>s+BY[k].p*q,0);
+
+$('#plans').innerHTML=PLANS.map((p,i)=>{const full=p.inc.reduce((s,k)=>s+BY[k].p,0);return `<label class="opt"><input type="radio" name="plan" value="${p.id}" ${i?'':'checked'}><b>${p.n}</b><span class="pr">${p.p?R(p.p)+'/month':'—'}</span>${full>p.p?`<s>${R(full)}</s>`:''}<small>${p.d}</small></label>`}).join('');
+$('#combos').innerHTML=COMBOS.map((c,i)=>{const full=sumOf(c.inc);return `<label class="opt"><input type="radio" name="combo" value="${c.id}" ${i?'':'checked'}><b>${c.n}</b><span class="pr">${c.p?R(c.p):'—'}</span>${full>c.p?`<s>${R(full)}</s>`:''}<small>${c.d}</small></label>`}).join('');
+$('#items').innerHTML=CATS.map(([c,t])=>`<div class="cat"><h3>${t}</h3>${ITEMS.filter(i=>i.c===c).map(i=>`<div class="row" data-row="${i.id}"><label><input type="checkbox" data-id="${i.id}"><span class="nm">${esc(i.n)}${i.d?`<small>${esc(i.d)}</small>`:''}</span></label>${i.q?`<span class="mini">Pages <input type="number" min="1" value="1" data-q="${i.id}" aria-label="Pages for ${esc(i.n)}"></span>`:''}${i.mrp?`<span class="mini">₹ <input type="number" min="0" placeholder="MRP" data-mrp="${i.id}" aria-label="Standee MRP"></span>`:''}${i.x?`<span class="mini">${i.x} ₹ <input type="number" min="0" placeholder="0" data-x="${i.id}" aria-label="${i.x}"></span>`:''}<span class="amt" data-amt="${i.id}">${i.mrp?'MRP':i.p?R(i.p)+(i.m?'/mo':''):'Free'}</span></div>`).join('')}</div>`).join('');
+$('#access').innerHTML=ACCESS.map((a,i)=>`<label><input type="checkbox" data-acc="${i}">${a}</label>`).join('');
+const d=new Date();$('#invDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+let xid=0;
+function addExtra(){const r=document.createElement('div');r.className='xrow';r.dataset.x=++xid;r.innerHTML=`<input placeholder="Activity name" aria-label="Activity name" data-xn><input type="number" min="0" placeholder="Price ₹" aria-label="Price" data-xp><select data-xt aria-label="Type"><option value="one">One-time</option><option value="mon">Monthly</option></select><button type="button" aria-label="Remove" data-rm>×</button>`;$('#extras').appendChild(r);r.querySelector('input').focus();calc();}
+$('#addX').addEventListener('click',addExtra);
+$('#extras').addEventListener('click',e=>{if(e.target.matches('[data-rm]')){e.target.closest('.xrow').remove();calc();}});
+
+try{const me=JSON.parse(localStorage.getItem('sr-invoice-me')||'{}');document.querySelectorAll('[data-keep]').forEach(el=>{if(me[el.id]!=null)el.value=me[el.id]})}catch(e){}
+function keep(){try{const me={};document.querySelectorAll('[data-keep]').forEach(el=>me[el.id]=el.value);localStorage.setItem('sr-invoice-me',JSON.stringify(me))}catch(e){}}
+
+let S={};
+function calc(){
+  const plan=PLANS.find(p=>p.id===document.querySelector('[name=plan]:checked').value);
+  const combo=COMBOS.find(c=>c.id===document.querySelector('[name=combo]:checked').value);
+  const bill=document.querySelector('[name=bill]:checked').value;
+  const lines=[];
+  if(combo.p)lines.push({d:`${combo.n} combo (${combo.d})`,t:'One-time',q:1,a:combo.p,k:'o'});
+  ITEMS.forEach(i=>{
+    const cb=document.querySelector(`[data-id="${i.id}"]`),row=document.querySelector(`[data-row="${i.id}"]`),amt=document.querySelector(`[data-amt="${i.id}"]`);
+    const inPlan=i.m&&plan.inc.includes(i.id),inCombo=combo.inc[i.id];
+    const inc=inPlan||(inCombo&&!i.q);
+    row.classList.toggle('inc',!!inc);cb.disabled=!!inc;
+    if(inc){cb.checked=true;amt.textContent=inPlan?'In plan':'In combo';return;}
+    if(cb.dataset.auto&&!inc){cb.checked=false;}
+    amt.textContent=i.mrp?'MRP':i.p?R(i.p)+(i.m?'/mo':''):'Free';
+    if(i.q&&inCombo)amt.textContent=R(i.p)+' · '+inCombo+' in combo';
+    if(!cb.checked)return;
+    let q=1,a=i.p;
+    if(i.q){q=Math.max(1,parseInt(document.querySelector(`[data-q="${i.id}"]`).value)||1);a=i.p*q;}
+    if(i.mrp){a=parseFloat(document.querySelector(`[data-mrp="${i.id}"]`).value)||0;}
+    lines.push({d:i.n+(i.q&&inCombo?' (extra pages)':''),t:i.m?'Monthly':'One-time',q,a,k:i.m?'m':'o',id:i.id});
+    if(i.x){const xv=parseFloat(document.querySelector(`[data-x="${i.id}"]`).value)||0;if(xv)lines.push({d:`${i.x} (at actual)`,t:'One-time',q:1,a:xv,k:'o'});}
+  });
+  ITEMS.forEach(i=>{const cb=document.querySelector(`[data-id="${i.id}"]`);if(cb.disabled)cb.dataset.auto=1;else delete cb.dataset.auto;});
+  if(plan.p)lines.push({d:`${plan.n} plan (${plan.d})`,t:'Monthly',q:1,a:plan.p,k:'m'});
+  document.querySelectorAll('.xrow').forEach(r=>{const n=r.querySelector('[data-xn]').value.trim(),p=parseFloat(r.querySelector('[data-xp]').value)||0,t=r.querySelector('[data-xt]').value;if(n||p)lines.push({d:n||'Extra service',t:t==='mon'?'Monthly':'One-time',q:1,a:p,k:t==='mon'?'m':'o'});});
+  const has=id=>combo.inc[id]||lines.some(l=>l.id===id);
+  const offers=[];let note='';
+  if(plan.p&&bill!=='m'){
+    const g=(has(1)?500:0)+(has(2)?500:0);
+    if(g)offers.push({d:'Commitment offer: GBP creation & optimisation free',a:-g});
+    if(plan.id==='pro'&&has(24))offers.push({d:'Pro Leads offer: Google Ads setup free',a:-2000});
+    note=bill==='12'?'12 months upfront: you pay for 10 months (2 months free). GBP setup is free with this plan.':'6-month commitment: GBP creation & optimisation free'+(plan.id==='pro'?', plus free Google Ads setup.':'.');
+  }else if(!plan.p&&bill!=='m'){note='Pick a monthly plan to use the commitment offers.';}
+  $('#offerNote').textContent=note;
+  const one=lines.filter(l=>l.k==='o').reduce((s,l)=>s+l.a,0)+offers.reduce((s,o)=>s+o.a,0);
+  const mon=lines.filter(l=>l.k==='m').reduce((s,l)=>s+l.a,0);
+  const months=plan.p&&bill==='12'?10:1;
+  const monToday=mon*months;
+  const sub=Math.max(0,one)+monToday;
+  const dp=Math.min(100,Math.max(0,parseFloat($('#disc').value)||0));
+  const dAmt=sub*dp/100,today=sub-dAmt,monAfter=mon*(1-dp/100);
+  S={plan,combo,bill,lines,offers,one:Math.max(0,one),mon,months,monToday,sub,dp,dAmt,today,monAfter};
+  const rows=[...lines.map(l=>({...l})),...offers.map(o=>({d:o.d,t:'Offer',q:1,a:o.a}))];
+  $('#tb').innerHTML=rows.length?rows.map((l,i)=>`<tr><td data-l="#">${i+1}</td><td data-l="Activity">${esc(l.d)}</td><td data-l="Type">${l.t}</td><td class="n" data-l="Qty">${l.q}</td><td class="n${l.a<0?' neg':''}" data-l="Amount">${l.a<0?'− '+R(-l.a):R(l.a)}${l.t==='Monthly'?'/mo':''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Nothing selected yet. Pick a plan, combo or activity above.</td></tr>';
+  let t=`<div><span>One-time total</span><span>${R(S.one)}</span></div>`;
+  if(mon)t+=`<div><span>Monthly total</span><span>${R(mon)}/month</span></div>`;
+  if(mon)t+=`<div><span>${months===10?'12 months upfront (pay 10)':'First month'}</span><span>${R(monToday)}</span></div>`;
+  t+=`<div><span>Subtotal</span><span>${R(sub)}</span></div>`;
+  if(dp)t+=`<div><span>Discount (${dp}%)</span><span>− ${R(dAmt)}</span></div>`;
+  t+=`<div class="big"><span>Amount payable today</span><span>${R(today)}</span></div>`;
+  if(mon&&months===1)t+=`<div><span>From next month</span><span>${R(monAfter)}/month</span></div>`;
+  $('#tot').innerHTML=t;
+  $('#barToday').textContent=R(today);$('#barMonth').textContent=mon?R(monAfter)+'/mo':'—';
+  $('#sumSub').textContent=rows.length?`${lines.length} item${lines.length===1?'':'s'} selected`+(S.offers.length?` · ${S.offers.length} offer applied`:''):'Selected activities and prices.';
+}
+document.addEventListener('input',e=>{if(e.target.matches('[data-keep]'))keep();calc();});
+document.addEventListener('change',calc);
+calc();
+
+let dl=null;
+(async()=>{try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads');}catch(e){dl=null}})();
+
+$('#gen').addEventListener('click',async()=>{
+  const msg=$('#msg');msg.style.color='';
+  const v=id=>$('#'+id).value.trim();
+  if(!S.lines.length){msg.textContent='Select at least one plan, combo or activity first.';return;}
+  if(!v('myBiz')||!v('clBiz')){msg.textContent='Fill in your business name and the client’s business name.';return;}
+  if(!window.jspdf){msg.textContent='The PDF tool is still loading. Try again in a moment.';return;}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4'});const W=doc.internal.pageSize.getWidth();
+  const [y4,m2,d2]=v('invDate').split('-');const dateTxt=y4?`${d2}-${m2}-${y4}`:'';
+  doc.setFillColor(15,23,42);doc.rect(0,0,W,110,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(v('myBiz'),40,48);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(210,215,240);
+  doc.text([v('myName'),[v('myPhone'),v('myEmail')].filter(Boolean).join('  |  '),v('myWeb')].filter(Boolean),40,66);
+  doc.setTextColor(250,204,21);doc.setFont('helvetica','bold');doc.setFontSize(26);doc.text('INVOICE',W-40,52,{align:'right'});
+  doc.setFontSize(10);doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');
+  doc.text([`Invoice no: ${v('invNo')||'-'}`,`Date: ${dateTxt||'-'}`],W-40,72,{align:'right'});
+  doc.setTextColor(15,23,42);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('BILL TO',40,142);
+  doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text([v('clBiz'),v('clName'),v('clWeb')].filter(Boolean),40,160);
+  const rows=[...S.lines.map(l=>[l.d,l.t,String(l.q),RS(l.a)+(l.t==='Monthly'?'/mo':'')]),...S.offers.map(o=>[o.d,'Offer','1','- '+RS(-o.a)])];
+  doc.autoTable({startY:208,head:[['#','Activity','Type','Qty','Amount (INR)']],body:rows.map((r,i)=>[i+1,...r]),theme:'grid',styles:{font:'helvetica',fontSize:10,cellPadding:6,textColor:[15,23,42],lineColor:[226,230,240]},headStyles:{fillColor:[55,48,163],textColor:255},columnStyles:{0:{cellWidth:28},2:{cellWidth:70},3:{cellWidth:36,halign:'right'},4:{cellWidth:96,halign:'right'}},margin:{left:40,right:40}});
+  let y=doc.lastAutoTable.finalY+18;const tl=[['One-time total',RS(S.one)]];
+  if(S.mon){tl.push(['Monthly total',RS(S.mon)+'/month']);tl.push([S.months===10?'12 months upfront (pay 10)':'First month',RS(S.monToday)]);}
+  tl.push(['Subtotal',RS(S.sub)]);if(S.dp)tl.push([`Discount (${S.dp}%)`,'- '+RS(S.dAmt)]);
+  doc.setFontSize(10);tl.forEach(([a,b])=>{doc.text(a,W-240,y);doc.text(b,W-40,y,{align:'right'});y+=16;});
+  doc.setDrawColor(15,23,42);doc.line(W-300,y-8,W-40,y-8);y+=8;doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('Amount payable today',W-300,y);doc.text(RS(S.today),W-40,y,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(9);y+=16;
+  if(S.mon&&S.months===1){doc.text(`Monthly charges from next month: ${RS(S.monAfter)}/month`+(S.bill==='6'?' (6-month commitment)':''),W-40,y,{align:'right'});y+=14;}
+  if(S.months===10){doc.text('Prepaid for 12 months.',W-40,y,{align:'right'});y+=14;}
+  y+=14;const acc=[...document.querySelectorAll('[data-acc]:checked')].map(c=>ACCESS[c.dataset.acc]);if(v('accOther'))acc.push(v('accOther'));
+  if(y>680){doc.addPage();y=60;}
+  doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('Business access required',40,y);doc.setFont('helvetica','normal');doc.setFontSize(10);y+=16;
+  const accTxt=acc.length?acc.map(a=>'[x] '+a):['None'];const accL=doc.splitTextToSize(accTxt.join('     '),W-80);doc.text(accL,40,y);y+=accL.length*14+12;
+  if(v('pay')){doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('Payment details',40,y);doc.setFont('helvetica','normal');doc.setFontSize(10);y+=16;const pl=doc.splitTextToSize(v('pay'),W-80);doc.text(pl,40,y);y+=pl.length*14+12;}
+  if(y>740){doc.addPage();y=60;}
+  y=Math.max(y+30,720);doc.setDrawColor(150,150,170);doc.line(W-220,y,W-40,y);doc.setFontSize(10);doc.text('Authorised signature',W-130,y+14,{align:'center'});doc.text(v('myName'),W-130,y+28,{align:'center'});
+  doc.setFontSize(9);doc.setTextColor(110,115,135);doc.text(['Thank you for your business.','All amounts in INR.'],40,y+14);
+  const clean=s=>s.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
+  const fname=clean(`${dateTxt}-${v('myBiz')}-${v('clBiz')}`)+'.pdf';
+  const blob=doc.output('blob');
+  if(!dl){try{doc.save(fname);msg.style.color='';msg.textContent=`Saved “${fname}”.`;}catch(e){msg.style.color='#b91c1c';msg.textContent='Could not save the PDF in this browser. Try Chrome.';}return;}
+  try{const r=await dl.save({filename:fname,data:blob});msg.style.color='';msg.textContent=r.status==='saved'?`Saved “${fname}”.`:'Invoice sent.';}
+  catch(e){msg.style.color='#b91c1c';msg.textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='host_unavailable'?'This app can’t save files. Open the page in a browser to download.':'Could not save the PDF ('+(e&&e.code||'error')+'). Try again.';}
+});
+}
+</script>
+</body>
+</html>
