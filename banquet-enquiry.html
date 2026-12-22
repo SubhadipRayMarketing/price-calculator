@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Garden Banquets · Booking enquiry</title>
+<meta name="description" content="Send a banquet hall booking enquiry on WhatsApp: event type, date, guests, hall and food package.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f3d2e;--g2:#145240;--gold:#c9a227;--ivory:#fbf8f1;--ink:#1d2a24;--mut:#5d6b64;--line:#e6dfcc;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.1}
+.top{background:linear-gradient(135deg,#0b2e22,#145240);color:#fff;padding:28px 16px 64px;text-align:center}
+.top .eb{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.top h1{font-size:clamp(32px,6vw,46px);margin:6px 0}
+.top p{margin:0 auto;max-width:52ch;color:#d9e8e0}
+.top a{color:var(--gold);font-size:14px}
+.wrap{max-width:720px;margin:-40px auto 40px;padding:0 16px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 30px rgba(15,61,46,.08)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:var(--g);margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+label.f span{color:#b42318}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--ivory)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;background:var(--ivory)}
+.chips input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.chips label:has(input:checked){border-color:var(--g);background:#e8f3ee}
+button{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border:0;border-radius:999px;background:var(--wa);color:#fff;font:700 18px Inter,sans-serif;cursor:pointer}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+#err{color:#b42318;font-weight:600;text-align:center;min-height:22px;margin:10px 0 0}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:22px}
+.foot a{color:var(--g2)}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eb">Royal Garden Banquets</div>
+  <h1>Check availability &amp; book your date</h1>
+  <p>Fill in your event details. When you tap send, WhatsApp opens with everything written for you. Just press send in WhatsApp.</p>
+  <p style="margin-top:10px"><a href="https://subhadipray.wordpress.com/website-builder/banquet-hall/">← Back to Royal Garden Banquets</a></p>
+</header>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <fieldset>
+    <legend>Your details</legend>
+    <div class="grid">
+      <label class="f">Full name <span>*</span><input id="name" autocomplete="name" required></label>
+      <label class="f">WhatsApp / phone number <span>*</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+      <label class="f full">Email (optional)<input id="email" type="email" autocomplete="email"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Event details</legend>
+    <div class="grid">
+      <label class="f">Event type <span>*</span><select id="type" required><option value="">Select</option><option>Wedding</option><option>Reception</option><option>Engagement / Ring ceremony</option><option>Sangeet / Mehendi / Haldi</option><option>Birthday party</option><option>Anniversary</option><option>Corporate event</option><option>Kitty / Social gathering</option><option>Other</option></select></label>
+      <label class="f">Number of guests <span>*</span><input id="guests" type="number" min="10" inputmode="numeric" required placeholder="e.g. 300"></label>
+      <label class="f">Event date <span>*</span><input id="date" type="date" required></label>
+      <label class="f">Alternate date<input id="date2" type="date"></label>
+      <label class="f">Time slot <span>*</span><select id="slot" required><option value="">Select</option><option>Morning (9 AM – 3 PM)</option><option>Evening (6 PM – 12 AM)</option><option>Full day</option></select></label>
+      <label class="f">Preferred venue<select id="hall"><option>Not sure yet</option><option>Grand Ballroom (up to 800 guests)</option><option>Garden Lawn (up to 1,500 guests)</option><option>Royal Mini Hall (up to 150 guests)</option><option>Ballroom + Lawn combo</option></select></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Food &amp; services</legend>
+    <div class="grid">
+      <label class="f">Food package<select id="food"><option>Need suggestion</option><option>Silver Veg · ₹650 per plate</option><option>Gold Veg · ₹850 per plate</option><option>Royal Non-Veg · ₹1,050 per plate</option><option>Platinum Veg + Non-Veg · ₹1,350 per plate</option><option>Venue only (no catering)</option></select></label>
+      <label class="f">Approx. budget<select id="budget"><option>Not decided</option><option>Under ₹1 lakh</option><option>₹1 – 3 lakh</option><option>₹3 – 5 lakh</option><option>₹5 – 10 lakh</option><option>Above ₹10 lakh</option></select></label>
+      <div class="f full">Extra services needed
+        <div class="chips" id="extras">
+          <label><input type="checkbox" value="Stage & theme decoration">Decoration</label>
+          <label><input type="checkbox" value="DJ & sound">DJ &amp; sound</label>
+          <label><input type="checkbox" value="Photography & video">Photo &amp; video</label>
+          <label><input type="checkbox" value="Guest rooms">Guest rooms</label>
+          <label><input type="checkbox" value="Valet parking">Valet parking</label>
+          <label><input type="checkbox" value="Mehendi artist">Mehendi</label>
+          <label><input type="checkbox" value="Bridal makeup">Bridal makeup</label>
+          <label><input type="checkbox" value="Baraat / band">Baraat &amp; band</label>
+        </div>
+      </div>
+      <label class="f full">Message (optional)<textarea id="msg" rows="3" placeholder="Anything else we should know?"></textarea></label>
+      <label class="f full">How did you hear about us?<select id="src"><option>Google</option><option>Instagram / Facebook</option><option>Friends &amp; family</option><option>Visited the venue</option><option>Other</option></select></label>
+    </div>
+  </fieldset>
+
+  <button type="submit">Send enquiry on WhatsApp</button>
+  <p id="err" role="alert"></p>
+  <p class="note">Your details go straight to our WhatsApp. Nothing is stored on this page.</p>
+</form>
+<p class="foot">Sample website designed by <a href="https://subhadipray.wordpress.com/">Subhadip Ray</a> · <a href="https://subhadipray.wordpress.com/website-builder/pricing/">Get a website like this</a></p>
+</main>
+
+<script>
+{
+const WA='919800242541';
+const $=id=>document.getElementById(id);
+const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+$('date').min=today;$('date2').min=today;
+const fmt=v=>{if(!v)return '';const [y,m,d]=v.split('-');return new Date(+y,+m-1,+d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('err');err.textContent='';
+  const need=[['name','your name'],['phone','your phone number'],['type','the event type'],['guests','number of guests'],['date','the event date'],['slot','a time slot']];
+  for(const [id,label] of need){if(!$(id).value.trim()){err.textContent='Please add '+label+'.';$(id).focus();return;}}
+  const ph=$('phone').value.replace(/[^\d+]/g,'');if(ph.replace(/\D/g,'').length<10){err.textContent='Please enter a valid 10-digit phone number.';$('phone').focus();return;}
+  const ex=[...document.querySelectorAll('#extras input:checked')].map(c=>c.value);
+  const lines=['*New banquet booking enquiry*','🏛️ Royal Garden Banquets','',
+    '*Name:* '+$('name').value.trim(),'*Phone:* '+$('phone').value.trim()];
+  if($('email').value.trim())lines.push('*Email:* '+$('email').value.trim());
+  lines.push('','*Event:* '+$('type').value,'*Guests:* '+$('guests').value,'*Date:* '+fmt($('date').value));
+  if($('date2').value)lines.push('*Alternate date:* '+fmt($('date2').value));
+  lines.push('*Time slot:* '+$('slot').value,'*Venue:* '+$('hall').value,'*Food package:* '+$('food').value,'*Budget:* '+$('budget').value);
+  if(ex.length)lines.push('*Extra services:* '+ex.join(', '));
+  if($('msg').value.trim())lines.push('','*Message:* '+$('msg').value.trim());
+  lines.push('','*Source:* '+$('src').value);
+  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+});
+}
+</script>
+</body>
+</html>
