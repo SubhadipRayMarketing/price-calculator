@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubh Vivah Events · Wedding planning enquiry</title>
+<meta name="description" content="Send a wedding planning enquiry on WhatsApp: wedding date, functions, guests, budget and services.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#881337;--g2:#9f1239;--gold:#c9a227;--ivory:#fff7f8;--ink:#2a1a1f;--mut:#6b5a60;--line:#f1d9df;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.1}
+.top{background:linear-gradient(135deg,#4c0519,#9f1239);color:#fff;padding:28px 16px 64px;text-align:center}
+.top .eb{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.top h1{font-size:clamp(32px,6vw,46px);margin:6px 0}
+.top p{margin:0 auto;max-width:52ch;color:#fde4ea}
+.top a{color:var(--gold);font-size:14px}
+.wrap{max-width:720px;margin:-40px auto 40px;padding:0 16px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 30px rgba(136,19,55,.08)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:var(--g);margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+label.f span{color:#b42318}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--ivory)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;background:var(--ivory)}
+.chips input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.chips label:has(input:checked){border-color:var(--g);background:#ffe4ea}
+button{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border:0;border-radius:999px;background:var(--wa);color:#fff;font:700 18px Inter,sans-serif;cursor:pointer}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+#err{color:#b42318;font-weight:600;text-align:center;min-height:22px;margin:10px 0 0}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:22px}
+.foot a{color:var(--g2)}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eb">Shubh Vivah Events</div>
+  <h1>Let’s plan your dream wedding</h1>
+  <p>Tell us about your wedding. When you tap send, WhatsApp opens with everything written for you. Just press send in WhatsApp.</p>
+  <p style="margin-top:10px"><a href="https://subhadipray.wordpress.com/website-builder/wedding-planner/">← Back to Shubh Vivah Events</a></p>
+</header>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <fieldset>
+    <legend>Your details</legend>
+    <div class="grid">
+      <label class="f">Full name <span>*</span><input id="name" autocomplete="name" required></label>
+      <label class="f">WhatsApp / phone number <span>*</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+      <label class="f full">Email (optional)<input id="email" type="email" autocomplete="email"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Wedding details</legend>
+    <div class="grid">
+      <label class="f">Bride &amp; groom names<input id="couple" placeholder="e.g. Priya &amp; Arjun"></label>
+      <label class="f">You are the <span>*</span><select id="role" required><option value="">Select</option><option>Bride</option><option>Groom</option><option>Parent / family member</option><option>Friend / relative</option></select></label>
+      <label class="f">Wedding date <span>*</span><input id="date" type="date" required></label>
+      <label class="f">Date flexible?<select id="flex"><option>Fixed date</option><option>Flexible by a few days</option><option>Only month decided</option></select></label>
+      <label class="f">Expected guests <span>*</span><input id="guests" type="number" min="10" inputmode="numeric" required placeholder="e.g. 400"></label>
+      <label class="f">Wedding city <span>*</span><input id="city" required placeholder="Where will the wedding be?"></label>
+      <label class="f">Venue status<select id="venue"><option>Need help finding a venue</option><option>Venue already booked</option><option>Destination wedding (need options)</option><option>Home / farmhouse function</option></select></label>
+      <label class="f">Total budget<select id="budget"><option>Not decided</option><option>Under ₹5 lakh</option><option>₹5 – 10 lakh</option><option>₹10 – 25 lakh</option><option>₹25 – 50 lakh</option><option>Above ₹50 lakh</option></select></label>
+      <div class="f full">Functions to plan
+        <div class="chips" id="funcs">
+          <label><input type="checkbox" value="Roka / Engagement">Engagement</label>
+          <label><input type="checkbox" value="Haldi">Haldi</label>
+          <label><input type="checkbox" value="Mehendi">Mehendi</label>
+          <label><input type="checkbox" value="Sangeet">Sangeet</label>
+          <label><input type="checkbox" value="Wedding ceremony">Wedding</label>
+          <label><input type="checkbox" value="Reception">Reception</label>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Services you need</legend>
+    <div class="grid">
+      <label class="f">Planning type <span>*</span><select id="plan" required><option value="">Select</option><option>Full wedding planning</option><option>Décor &amp; design only</option><option>Day-of coordination</option><option>Destination wedding planning</option><option>Not sure, need advice</option></select></label>
+      <label class="f">Décor theme<select id="theme"><option>Need suggestions</option><option>Royal / palace</option><option>Floral garden</option><option>Pastel &amp; minimal</option><option>Traditional / temple</option><option>Boho / rustic</option></select></label>
+      <div class="f full">Also arrange
+        <div class="chips" id="extras">
+          <label><input type="checkbox" value="Catering">Catering</label>
+          <label><input type="checkbox" value="Photography & film">Photo &amp; film</label>
+          <label><input type="checkbox" value="Bridal makeup">Bridal makeup</label>
+          <label><input type="checkbox" value="Mehendi artist">Mehendi artist</label>
+          <label><input type="checkbox" value="DJ, band & entertainment">DJ &amp; band</label>
+          <label><input type="checkbox" value="Invitations & gifts">Invitations</label>
+          <label><input type="checkbox" value="Guest stay & transport">Guest stay</label>
+          <label><input type="checkbox" value="Baraat & ghodi">Baraat</label>
+        </div>
+      </div>
+      <label class="f full">Message (optional)<textarea id="msg" rows="3" placeholder="Your vision, colours you love, anything special…"></textarea></label>
+      <label class="f full">How did you hear about us?<select id="src"><option>Instagram</option><option>Google</option><option>Friends &amp; family</option><option>A wedding we planned</option><option>Other</option></select></label>
+    </div>
+  </fieldset>
+
+  <button type="submit">Send enquiry on WhatsApp</button>
+  <p id="err" role="alert"></p>
+  <p class="note">Your details go straight to our WhatsApp. Nothing is stored on this page.</p>
+</form>
+<p class="foot">Sample website designed by <a href="https://subhadipray.wordpress.com/">Subhadip Ray</a> · <a href="https://subhadipray.wordpress.com/website-builder/pricing/">Get a website like this</a></p>
+</main>
+
+<script>
+{
+const WA='919800242541';
+const $=id=>document.getElementById(id);
+const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+$('date').min=today;
+const fmt=v=>{if(!v)return '';const [y,m,d]=v.split('-');return new Date(+y,+m-1,+d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('err');err.textContent='';
+  const need=[['name','your name'],['phone','your phone number'],['role','who you are'],['date','the wedding date'],['guests','expected guests'],['city','the wedding city'],['plan','a planning type']];
+  for(const [id,label] of need){if(!$(id).value.trim()){err.textContent='Please add '+label+'.';$(id).focus();return;}}
+  const ph=$('phone').value.replace(/[^\d+]/g,'');if(ph.replace(/\D/g,'').length<10){err.textContent='Please enter a valid 10-digit phone number.';$('phone').focus();return;}
+  const pick=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(c=>c.value);
+  const fn=pick('funcs'),ex=pick('extras');
+  const lines=['*New wedding planning enquiry*','💍 Shubh Vivah Events','',
+    '*Name:* '+$('name').value.trim()+' ('+$('role').value+')','*Phone:* '+$('phone').value.trim()];
+  if($('email').value.trim())lines.push('*Email:* '+$('email').value.trim());
+  lines.push('');if($('couple').value.trim())lines.push('*Couple:* '+$('couple').value.trim());
+  lines.push('*Wedding date:* '+fmt($('date').value)+' ('+$('flex').value+')','*Guests:* '+$('guests').value,'*City:* '+$('city').value.trim(),'*Venue:* '+$('venue').value,'*Budget:* '+$('budget').value);
+  if(fn.length)lines.push('*Functions:* '+fn.join(', '));
+  lines.push('','*Planning:* '+$('plan').value,'*Theme:* '+$('theme').value);
+  if(ex.length)lines.push('*Also arrange:* '+ex.join(', '));
+  if($('msg').value.trim())lines.push('','*Message:* '+$('msg').value.trim());
+  lines.push('','*Source:* '+$('src').value);
+  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+});
+}
+</script>
+</body>
+</html>
