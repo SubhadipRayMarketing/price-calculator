@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glam Aura · Makeup booking & academy enquiry</title>
+<meta name="description" content="Book bridal or party makeup, or enquire about makeup courses, on WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1a1a1a;--g2:#9c4f5c;--gold:#c98b8b;--ivory:#fbf3f1;--ink:#1a1a1a;--mut:#6b5b5b;--line:#eedbd6;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.1}
+.top{background:linear-gradient(135deg,#1a1a1a,#6b2f3a);color:#fff;padding:28px 16px 64px;text-align:center}
+.top .eb{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.top h1{font-size:clamp(32px,6vw,46px);margin:6px 0}
+.top p{margin:0 auto;max-width:52ch;color:#f6dcd8}
+.top a{color:var(--gold);font-size:14px}
+.wrap{max-width:720px;margin:-40px auto 40px;padding:0 16px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 30px rgba(26,26,26,.08)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:var(--g);margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+label.f span{color:#b42318}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--ivory)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;background:var(--ivory)}
+.chips input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.seg label{display:flex;justify-content:center;align-items:center;gap:8px;min-height:54px;border:2px solid var(--line);border-radius:14px;font-weight:700;cursor:pointer;background:var(--ivory);text-align:center;padding:8px}.seg input{position:absolute;opacity:0}.seg label:has(input:checked){border-color:var(--g2);background:#f6e3df;color:var(--g2)}.seg label:has(input:focus-visible){outline:3px solid var(--gold)}[hidden]{display:none!important}
+.chips label:has(input:checked){border-color:var(--g);background:#f6e3df}
+button{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border:0;border-radius:999px;background:var(--wa);color:#fff;font:700 18px Inter,sans-serif;cursor:pointer}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+#err{color:#b42318;font-weight:600;text-align:center;min-height:22px;margin:10px 0 0}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:22px}
+.foot a{color:var(--g2)}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eb">Glam Aura Makeup Studio &amp; Academy</div>
+  <h1>Book your look or join a course</h1>
+  <p>Fill in a few details. When you tap send, WhatsApp opens with everything written for you. Just press send in WhatsApp.</p>
+  <p style="margin-top:10px"><a href="https://subhadipray.wordpress.com/website-builder/makeup-artist-academy/">← Back to Glam Aura</a></p>
+</header>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <div class="seg" role="radiogroup" aria-label="I want to">
+    <label><input type="radio" name="purpose" value="book" checked>💄 Book makeup</label>
+    <label><input type="radio" name="purpose" value="course">🎓 Join the academy</label>
+  </div>
+  <fieldset>
+    <legend>Your details</legend>
+    <div class="grid">
+      <label class="f">Full name <span>*</span><input id="name" autocomplete="name" required></label>
+      <label class="f">WhatsApp / phone number <span>*</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+      <label class="f full">Instagram handle (optional)<input id="insta" placeholder="@yourhandle"></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="bookBox">
+    <legend>Makeup booking</legend>
+    <div class="grid">
+      <label class="f">Occasion <span>*</span><select id="occ"><option value="">Select</option><option>Bridal (wedding day)</option><option>Engagement / Roka</option><option>Reception</option><option>Haldi / Mehendi / Sangeet</option><option>Party / Festival</option><option>Photoshoot / Pre-wedding</option><option>Family package (bride + relatives)</option></select></label>
+      <label class="f">Event date <span>*</span><input id="date" type="date"></label>
+      <label class="f">Makeup type<select id="look"><option>HD makeup</option><option>Airbrush makeup</option><option>Natural / subtle</option><option>Not sure, suggest me</option></select></label>
+      <label class="f">Number of people<input id="people" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label class="f">Where?<select id="where"><option>At the studio</option><option>At home</option><option>At the venue / hotel</option><option>Outstation</option></select></label>
+      <label class="f">Getting-ready time<select id="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Not decided</option></select></label>
+      <div class="f full">Add-ons
+        <div class="chips" id="addons">
+          <label><input type="checkbox" value="Hairstyling">Hairstyling</label>
+          <label><input type="checkbox" value="Saree / lehenga draping">Draping</label>
+          <label><input type="checkbox" value="Nail art">Nail art</label>
+          <label><input type="checkbox" value="Pre-bridal skin prep">Pre-bridal skin prep</label>
+          <label><input type="checkbox" value="Trial session">Trial session</label>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="courseBox" hidden>
+    <legend>Academy course</legend>
+    <div class="grid">
+      <label class="f">Course <span>*</span><select id="course"><option value="">Select</option><option>Self-makeup workshop (7 days)</option><option>Professional makeup course (1 month)</option><option>Master bridal course (2 months)</option><option>Hairstyling course (3 weeks)</option><option>Not sure, need counselling</option></select></label>
+      <label class="f">Experience level<select id="level"><option>Complete beginner</option><option>Do my own makeup</option><option>Working artist (want to upgrade)</option></select></label>
+      <label class="f">Preferred batch<select id="batch"><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekend</option><option>Online live</option></select></label>
+      <label class="f">Start month<input id="start" type="month"></label>
+      <label class="f full">Your goal<select id="goal"><option>Start my own makeup business</option><option>Work with a salon / studio</option><option>Freelance bridal artist</option><option>Personal skill</option></select></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <div class="grid">
+      <label class="f full">Message (optional)<textarea id="msg" rows="3" placeholder="Look references, skin type, questions about fees…"></textarea></label>
+      <label class="f full">How did you hear about us?<select id="src"><option>Instagram</option><option>Google</option><option>Friends &amp; family</option><option>A bride we did</option><option>Other</option></select></label>
+    </div>
+  </fieldset>
+
+  <button type="submit">Send enquiry on WhatsApp</button>
+  <p id="err" role="alert"></p>
+  <p class="note">Your details go straight to our WhatsApp. Nothing is stored on this page.</p>
+</form>
+<p class="foot">Sample website designed by <a href="https://subhadipray.wordpress.com/">Subhadip Ray</a> · <a href="https://subhadipray.wordpress.com/website-builder/pricing/">Get a website like this</a></p>
+</main>
+
+<script>
+{
+const WA='919800242541';
+const $=id=>document.getElementById(id);
+const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+$('date').min=today;
+const sync=()=>{const c=document.querySelector('[name=purpose]:checked').value==='course';$('bookBox').hidden=c;$('courseBox').hidden=!c;};document.querySelectorAll('[name=purpose]').forEach(r=>r.addEventListener('change',sync));sync();
+const fmt=v=>{if(!v)return '';const [y,m,d]=v.split('-');return new Date(+y,+m-1,+d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('err');err.textContent='';
+  const course=document.querySelector('[name=purpose]:checked').value==='course';
+  const need=[['name','your name'],['phone','your phone number']].concat(course?[['course','a course']]:[['occ','the occasion'],['date','the event date']]);
+  for(const [id,label] of need){if(!$(id).value.trim()){err.textContent='Please add '+label+'.';$(id).focus();return;}}
+  if($('phone').value.replace(/\D/g,'').length<10){err.textContent='Please enter a valid 10-digit phone number.';$('phone').focus();return;}
+  const lines=[course?'*New academy enquiry*':'*New makeup booking enquiry*','💄 Glam Aura Makeup Studio & Academy','',
+    '*Name:* '+$('name').value.trim(),'*Phone:* '+$('phone').value.trim()];
+  if($('insta').value.trim())lines.push('*Instagram:* '+$('insta').value.trim());
+  lines.push('');
+  if(course){lines.push('*Course:* '+$('course').value,'*Level:* '+$('level').value,'*Batch:* '+$('batch').value);
+    if($('start').value){const [y,m]=$('start').value.split('-');lines.push('*Start:* '+new Date(+y,+m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'}));}
+    lines.push('*Goal:* '+$('goal').value);}
+  else{const ad=[...document.querySelectorAll('#addons input:checked')].map(c=>c.value);
+    lines.push('*Occasion:* '+$('occ').value,'*Date:* '+fmt($('date').value),'*Makeup type:* '+$('look').value,'*People:* '+$('people').value,'*Where:* '+$('where').value,'*Time:* '+$('time').value);
+    if(ad.length)lines.push('*Add-ons:* '+ad.join(', '));}
+  if($('msg').value.trim())lines.push('','*Message:* '+$('msg').value.trim());
+  lines.push('','*Source:* '+$('src').value);
+  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+});
+}
+</script>
+</body>
+</html>
