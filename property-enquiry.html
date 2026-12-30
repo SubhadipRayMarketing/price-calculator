@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apna Ghar Properties · Property enquiry</title>
+<meta name="description" content="Buy, rent or sell a property: send your requirement on WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f766e;--g2:#0f766e;--gold:#d97706;--ivory:#f3f8f7;--ink:#0f1f1d;--mut:#4f6461;--line:#d7e7e4;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.1}
+.top{background:linear-gradient(135deg,#0b3b37,#0f766e);color:#fff;padding:28px 16px 64px;text-align:center}
+.top .eb{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.top h1{font-size:clamp(32px,6vw,46px);margin:6px 0}
+.top p{margin:0 auto;max-width:52ch;color:#d6f0ec}
+.top a{color:var(--gold);font-size:14px}
+.wrap{max-width:720px;margin:-40px auto 40px;padding:0 16px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 30px rgba(15,118,110,.08)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:var(--g);margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+label.f span{color:#b42318}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--ivory)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px;background:var(--ivory)}
+.chips input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}.seg label{display:flex;justify-content:center;align-items:center;gap:8px;min-height:54px;border:2px solid var(--line);border-radius:14px;font-weight:700;cursor:pointer;background:var(--ivory);text-align:center;padding:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}.seg label:has(input:checked){border-color:var(--g2);background:#dff3ef;color:var(--g2)}.seg label:has(input:focus-visible){outline:3px solid var(--gold)}[hidden]{display:none!important}
+.chips label:has(input:checked){border-color:var(--g);background:#dff3ef}
+button{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border:0;border-radius:999px;background:var(--wa);color:#fff;font:700 18px Inter,sans-serif;cursor:pointer}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+#err{color:#b42318;font-weight:600;text-align:center;min-height:22px;margin:10px 0 0}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:22px}
+.foot a{color:var(--g2)}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eb">Apna Ghar Properties</div>
+  <h1>Tell us what you’re looking for</h1>
+  <p>Fill in a few details. When you tap send, WhatsApp opens with everything written for you. Just press send in WhatsApp.</p>
+  <p style="margin-top:10px"><a href="https://subhadipray.wordpress.com/website-builder/real-estate-agent/">← Back to Apna Ghar Properties</a></p>
+</header>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <div class="seg three" role="radiogroup" aria-label="I want to">
+    <label><input type="radio" name="purpose" value="Buy" checked>🏠 Buy</label>
+    <label><input type="radio" name="purpose" value="Rent">🔑 Rent</label>
+    <label><input type="radio" name="purpose" value="Sell">💰 Sell / Rent out</label>
+  </div>
+  <fieldset>
+    <legend>Your details</legend>
+    <div class="grid">
+      <label class="f">Full name <span>*</span><input id="name" autocomplete="name" required></label>
+      <label class="f">WhatsApp / phone number <span>*</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="needBox">
+    <legend>Your requirement</legend>
+    <div class="grid">
+      <label class="f">Property type <span>*</span><select id="ptype"><option value="">Select</option><option>Flat / Apartment</option><option>Independent house / Villa</option><option>Residential plot</option><option>Shop / Showroom</option><option>Office space</option><option>Warehouse / Godown</option></select></label>
+      <label class="f">Size / BHK<select id="bhk"><option>Any</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4+ BHK</option><option>Not applicable</option></select></label>
+      <label class="f">Budget <span>*</span><select id="budget"><option value="">Select</option></select></label>
+      <label class="f">Preferred area<input id="area" placeholder="Locality or landmark"></label>
+      <label class="f">When do you need it?<select id="when"><option>Immediately</option><option>Within 3 months</option><option>3 – 6 months</option><option>Just exploring</option></select></label>
+      <label class="f" id="loanWrap">Home loan help?<select id="loan"><option>Yes, need loan assistance</option><option>No, self-funded</option></select></label>
+      <div class="f full">Must-haves
+        <div class="chips" id="musts">
+          <label><input type="checkbox" value="Ready to move">Ready to move</label>
+          <label><input type="checkbox" value="Car parking">Parking</label>
+          <label><input type="checkbox" value="Lift">Lift</label>
+          <label><input type="checkbox" value="Gated society">Gated society</label>
+          <label><input type="checkbox" value="Near school">Near school</label>
+          <label><input type="checkbox" value="Vastu compliant">Vastu</label>
+          <label><input type="checkbox" value="Furnished">Furnished</label>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="sellBox" hidden>
+    <legend>Your property</legend>
+    <div class="grid">
+      <label class="f">Property type <span>*</span><select id="stype"><option value="">Select</option><option>Flat / Apartment</option><option>Independent house / Villa</option><option>Residential plot</option><option>Shop / Showroom</option><option>Office space</option></select></label>
+      <label class="f">Sell or rent out?<select id="smode"><option>Sell</option><option>Rent out</option></select></label>
+      <label class="f">Size<input id="ssize" placeholder="e.g. 1,200 sq ft or 3 BHK"></label>
+      <label class="f">Expected price / rent<input id="sprice" placeholder="e.g. ₹65 lakh or ₹18,000/month"></label>
+      <label class="f full">Locality<input id="sarea" placeholder="Area or landmark"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <div class="grid">
+      <label class="f full">Message (optional)<textarea id="msg" rows="3" placeholder="Floor preference, facing, anything else…"></textarea></label>
+      <label class="f full">How did you hear about us?<select id="src"><option>Google</option><option>Instagram / Facebook</option><option>Friends &amp; family</option><option>Property portal</option><option>Signboard</option></select></label>
+    </div>
+  </fieldset>
+
+  <button type="submit">Send enquiry on WhatsApp</button>
+  <p id="err" role="alert"></p>
+  <p class="note">Your details go straight to our WhatsApp. Nothing is stored on this page.</p>
+</form>
+<p class="foot">Sample website designed by <a href="https://subhadipray.wordpress.com/">Subhadip Ray</a> · <a href="https://subhadipray.wordpress.com/website-builder/pricing/">Get a website like this</a></p>
+</main>
+
+<script>
+{
+const WA='919800242541';
+const $=id=>document.getElementById(id);
+const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const BUY=['Under ₹25 lakh','₹25 – 50 lakh','₹50 – 75 lakh','₹75 lakh – 1 crore','₹1 – 2 crore','Above ₹2 crore'],RENT=['Under ₹8,000/month','₹8,000 – 15,000/month','₹15,000 – 25,000/month','₹25,000 – 50,000/month','Above ₹50,000/month'];
+const sync=()=>{const p=document.querySelector('[name=purpose]:checked').value;$('needBox').hidden=p==='Sell';$('sellBox').hidden=p!=='Sell';$('loanWrap').hidden=p!=='Buy';
+  $('budget').innerHTML='<option value="">Select</option>'+(p==='Rent'?RENT:BUY).map(x=>'<option>'+x+'</option>').join('');};
+document.querySelectorAll('[name=purpose]').forEach(r=>r.addEventListener('change',sync));sync();
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('err');err.textContent='';
+  const p=document.querySelector('[name=purpose]:checked').value;
+  const need=[['name','your name'],['phone','your phone number']].concat(p==='Sell'?[['stype','the property type']]:[['ptype','the property type'],['budget','your budget']]);
+  for(const [id,label] of need){if(!$(id).value.trim()){err.textContent='Please add '+label+'.';$(id).focus();return;}}
+  if($('phone').value.replace(/\D/g,'').length<10){err.textContent='Please enter a valid 10-digit phone number.';$('phone').focus();return;}
+  const lines=['*New property enquiry: '+(p==='Sell'?$('smode').value:p)+'*','🏠 Apna Ghar Properties','','*Name:* '+$('name').value.trim(),'*Phone:* '+$('phone').value.trim(),''];
+  if(p==='Sell'){lines.push('*Property:* '+$('stype').value);if($('ssize').value.trim())lines.push('*Size:* '+$('ssize').value.trim());if($('sprice').value.trim())lines.push('*Expected price:* '+$('sprice').value.trim());if($('sarea').value.trim())lines.push('*Locality:* '+$('sarea').value.trim());}
+  else{const m=[...document.querySelectorAll('#musts input:checked')].map(c=>c.value);
+    lines.push('*Property:* '+$('ptype').value,'*Size:* '+$('bhk').value,'*Budget:* '+$('budget').value);
+    if($('area').value.trim())lines.push('*Preferred area:* '+$('area').value.trim());
+    lines.push('*Timeline:* '+$('when').value);if(p==='Buy')lines.push('*Home loan:* '+$('loan').value);if(m.length)lines.push('*Must-haves:* '+m.join(', '));}
+  if($('msg').value.trim())lines.push('','*Message:* '+$('msg').value.trim());
+  lines.push('','*Source:* '+$('src').value);
+  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+});
+}
+</script>
+</body>
+</html>
